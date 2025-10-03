@@ -11,7 +11,7 @@ def builtin(func):
     def inner(args, scope):
         if len(args) < 2:
             raise ValueError("Builtin needs 2+ args")
-        result = args[0]
+        result = evaluate(args[0], scope)
 
         for arg in args[1:]:
             ready_arg = evaluate(arg, scope)
@@ -30,7 +30,7 @@ def head(args, scope):
         raise ValueError("Cannot take head of empty object.")
     for v in arg.values():
         if isinstance(v, list):
-            return list_(v)
+            return list_(v, scope)
         elif isinstance(v, dict):
             return v
         elif isinstance(v, int):
@@ -87,7 +87,7 @@ def vars_(scope):
     return list_([{"0": name, "1": val} for name, val in scope.items()], scope)
 
 
-def make_func(args, scope):
+def make_func(args, _):
     if len(args) != 2:
         raise TypeError("\\ Requires two arguments")
     if not isinstance(args[0], dict) or not isinstance(args[1], dict):
@@ -143,6 +143,19 @@ def load(args, scope):
             evaluate(declaration, scope)
 
 
+def if_(args, scope):
+    if len(args) != 3:
+        raise ValueError("If takes 3 args")
+
+    # going to YOLO truthiness for now
+    expression, then_clause, else_clause = args
+
+    if expression:
+        return eval_([then_clause], scope)
+    else:
+        return eval_([else_clause], scope)
+
+
 VARS = {
     "+": builtin(add),
     "-": builtin(sub),
@@ -165,6 +178,7 @@ VARS = {
     "\\": make_func,
     "fun": def_func,
     "load": load,
+    "if": if_,
 }
 
 
