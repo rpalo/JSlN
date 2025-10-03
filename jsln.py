@@ -94,13 +94,24 @@ def make_func(args, scope):
         raise TypeError("\\ takes two objects")
 
     names, body = args
+    names = list(names.values())
+    vararg = None
+
+    if "&" in names:
+        if names[-2] != "&":
+            raise TypeError("Must only supply one name for varargs.", names)
+        vararg = names[-1]
+        names = names[:-2]
 
     def func(a, scope):
         new_scope = {**scope}
-        if len(a) != len(names):
-            raise TypeError("Incorrect number of args passed", len(a), len(names))
-        for name, val in zip(names.values(), a):
+        if len(a) < len(names) + int(vararg is not None):
+            raise TypeError("Not enough arguments provided")
+        for name, val in zip(names, a):
             new_scope[name] = val
+
+        if vararg:
+            new_scope[vararg] = list_(a[len(names) :], scope)
 
         return eval_([body], new_scope)
 
