@@ -6,6 +6,10 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
 
+[project.scripts]
+jsln = "jsln:main"
+
+
 [dependency-groups]
 dev = [
     "pytest>=8.4.2",
