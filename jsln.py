@@ -194,6 +194,8 @@ def evaluate(item: str, scope: dict) -> str | Callable | tuple: ...
 def evaluate(item: list, scope: dict) -> int | str | Callable | tuple: ...
 @overload
 def evaluate(item: tuple, scope: dict) -> tuple: ...
+@overload
+def evaluate(item: None, scope: dict) -> None: ...
 
 
 def evaluate(item, scope):
@@ -204,10 +206,10 @@ def evaluate(item, scope):
     if isinstance(item, dict):
         raise TypeError("We don't use objects in this house.")
 
-    if isinstance(item, (int, tuple)):
+    if isinstance(item, (int, tuple, bool)):
         return item
 
-    if callable(item):
+    if callable(item) or item is None:
         return item
 
     if isinstance(item, str):
