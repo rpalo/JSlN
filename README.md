@@ -1,7 +1,7 @@
 # JSlN
 
-JavaScript list Notation (and yes, the "l" is lowercase because it's much
-funnier that way.
+JavaScript list Notation (the "l" is lowercase because it's much funnier that
+way).
 
 Do you have friends trying to sneak JSON-as-code solutions into your
 architecture? Call them a coward and send them JSlN. In JSlN, we have a fully (I
