@@ -157,6 +157,13 @@ def print_(*args: Any, scope: dict):
     print(*args)
 
 
+def select(*cases: tuple, scope: dict) -> Any:
+    for case in cases:
+        if evaluate(case[0], scope=scope):
+            return evaluate(case[1], scope=scope)
+    return None
+
+
 VARS = {
     "+": builtin(add),
     "-": builtin(sub),
@@ -181,6 +188,7 @@ VARS = {
     "load": load,
     "if": if_,
     "print": print_,
+    "select": select,
 }
 
 

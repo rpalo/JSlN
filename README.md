@@ -12,6 +12,36 @@ check it into source-control, you can store it wherever you're storing your JSON
 
 (This is all very tongue-in-cheek. Don't use this.)
 
+## Example
+
+```json
+[
+  [
+    "fun",
+    ["'", "fizzbuzz_one", "i"],
+    [
+      "'",
+      "select",
+      ["'", ["==", ["%", "i", 15], 0], ["print", "fizzbuzz"]],
+      ["'", ["==", ["%", "i", 5], 0], ["print", "buzz"]],
+      ["'", ["==", ["%", "i", 3], 0], ["print", "fizz"]],
+      ["'", ["print", "i"]]
+    ]
+  ],
+  [
+    "fun",
+    ["'", "run_fizzbuzz", "n"],
+    [
+      "'",
+      "if",
+      ["==", "n", 0],
+      ["'"],
+      ["'", "do", ["fizzbuzz_one", "n"], ["run_fizzbuzz", ["-", "n", 1]]]
+    ]
+  ]
+]
+```
+
 ## (lol) Usage
 
 It's a command line script.
